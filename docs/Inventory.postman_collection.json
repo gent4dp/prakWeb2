@@ -1,0 +1,229 @@
+{
+  "info": {
+    "_postman_id": "11fc6b46-73bd-4f0e-8f71-62ceb9a75c42",
+    "name": "Collection Laporan 5 Web 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54362909"
+  },
+  "item": [
+    {
+      "name": "http://localhost:8000/api/v1/register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/register?name=Arjuna Dwi Putra&email=arjunadwiputra956@gmail.com&password=Sayasudahlupa.12&password_confirmation=Sayasudahlupa.12",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "register"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Arjuna Dwi Putra",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "arjunadwiputra956@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Sayasudahlupa.12",
+              "type": "text"
+            },
+            {
+              "key": "password_confirmation",
+              "value": "Sayasudahlupa.12",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8000/api/v1/login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/login?email=arjunadwiputra956@gmail.com&password=Sayasudahlupa.12",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "login"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "arjunadwiputra956@gmail.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "Sayasudahlupa.12",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8000/api/v1/items",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|O41s1njL9DpDAIfaPKJzxKRel8mujKQhRkTgM8PAf2b8a525",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8000/api/v1/items",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|O41s1njL9DpDAIfaPKJzxKRel8mujKQhRkTgM8PAf2b8a525",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/items?name=<script>Ipad</script>&quantity=70&price=10000000&category_id=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "items"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "<script>Ipad</script>",
+              "type": "text"
+            },
+            {
+              "key": "quantity",
+              "value": "70",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "value": "10000000",
+              "type": "text"
+            },
+            {
+              "key": "category_id",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8000/api/v1/items/900",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|O41s1njL9DpDAIfaPKJzxKRel8mujKQhRkTgM8PAf2b8a525",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/items/900",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "items",
+            "900"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
