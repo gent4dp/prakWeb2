@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\ItemService;
+use Illuminate\Http\Request;
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
 use App\Http\Controllers\Api\BaseController;
@@ -16,9 +17,16 @@ class ItemController extends BaseController
         $this->svc = $svc;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return $this->success($this->svc->all());
+        $items = $this->svc
+            ->all()
+            ->filter(fn($item) =>
+                !$request->category_id
+                || $item->category_id == $request->category_id
+            );
+
+        return $this->success($items);
     }
 
     public function store(StoreItemRequest $req)

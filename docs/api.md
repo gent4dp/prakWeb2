@@ -83,3 +83,7 @@ Body:
 
 ### DELETE /items/{id}
 Admin only.
+
+
+### GET /items?category_id={id}
+Description: Filter items by category, optional.
