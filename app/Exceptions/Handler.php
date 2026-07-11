@@ -4,6 +4,7 @@ namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
+use Illuminate\Auth\AuthenticationException;
 
 class Handler extends ExceptionHandler
 {
@@ -34,13 +35,18 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $e)
     {
         if ($request->is('api/*')) {
+            $statusCode = 500;
+            if ($e instanceof AuthenticationException) {
+                $statusCode = 401;
+            } elseif (method_exists($e, 'getStatusCode')) {
+                $statusCode = $e->getStatusCode();
+            }
+
             return response()->json([
                 'status' => 'error',
                 'data' => null,
                 'message' => $e->getMessage(),
-            ], method_exists($e, 'getStatusCode') ?
-                $e->getStatusCode() :
-                500);
+            ], $statusCode);
         }
 
         return parent::render($request, $e);

@@ -40,6 +40,9 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // DEBUG: temporary dd() to inspect login request payload
+        
+
         $user = User::where('email', $req->email)->first();
 
         if (! $user || ! Hash::check($req->password, $user->password)) {
